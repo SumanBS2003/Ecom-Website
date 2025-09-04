@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/SumanBS2003/Ecom-Website/static/css/main.e26c3517.css",
+    "main.js": "/SumanBS2003/Ecom-Website/static/js/main.f47ebfde.js",
+    "index.html": "/SumanBS2003/Ecom-Website/index.html",
+    "main.e26c3517.css.map": "/SumanBS2003/Ecom-Website/static/css/main.e26c3517.css.map",
+    "main.f47ebfde.js.map": "/SumanBS2003/Ecom-Website/static/js/main.f47ebfde.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.e26c3517.css",
+    "static/js/main.f47ebfde.js"
+  ]
+}
