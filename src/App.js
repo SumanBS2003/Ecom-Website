@@ -1,25 +1,46 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 
-function App() {
+import { AnimatePresence } from "framer-motion";
+import CartDrawer from "./components/CartDrawer";
+import Home from "./pages/Home";
+import Navbar from "./components/Navbar";
+import ProductCatalog from "./pages/ProductCatalog";
+
+/**
+ * App.jsx
+ * - Root app with routing + Cart Drawer state
+ */
+const App = () => {
+  const [cartOpen, setCartOpen] = useState(false);
+  const [cartItems, setCartItems] = useState([]);
+
+  const handleAddToCart = (product) => {
+    setCartItems((prev) => [...prev, product]);
+    setCartOpen(true);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Navbar onCartClick={() => setCartOpen(true)} />
+      <AnimatePresence mode="wait">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route
+            path="/products"
+            element={<ProductCatalog onAddToCart={handleAddToCart} />}
+          />
+        </Routes>
+      </AnimatePresence>
+
+      {/* Slide-in Cart Drawer */}
+      <CartDrawer
+        open={cartOpen}
+        onClose={() => setCartOpen(false)}
+        cartItems={cartItems}
+      />
+    </Router>
   );
-}
+};
 
 export default App;
